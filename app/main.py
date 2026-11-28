@@ -225,7 +225,7 @@ def home(request: Request, db: Session=Depends(get_db)):
         "entity_type_labels": ENTITY_TYPE_LABELS,
         "featured": featured_q.order_by(func.random()).limit(6).all(),
     })
-    return templates.TemplateResponse("home.html", ctx)
+    return templates.TemplateResponse(request, "home.html", ctx)
 
 @app.get("/browse", response_class=HTMLResponse)
 def browse(request: Request, entity_type: Optional[str]=Query(None), q: Optional[str]=Query(None),
@@ -250,7 +250,7 @@ def browse(request: Request, entity_type: Optional[str]=Query(None), q: Optional
                 "q": q, "major_only": major_only, "boss_tier": boss_tier, "boss_tier_order": BOSS_TIER_ORDER,
                 "page": page, "per_page": per_page,
                 "total": total, "total_pages": (total+per_page-1)//per_page})
-    return templates.TemplateResponse("entity_list.html", ctx)
+    return templates.TemplateResponse(request, "entity_list.html", ctx)
 
 @app.get("/entity/{slug}", response_class=HTMLResponse)
 def entity_detail(slug: str, request: Request, db: Session=Depends(get_db)):
@@ -343,7 +343,7 @@ def entity_detail(slug: str, request: Request, db: Session=Depends(get_db)):
                 "stat_rows": stat_rows, "skill_rows": skill_rows,
                 "aliases_shown": aliases_shown, "aliases_rest": aliases_rest,
                 "linked_persona_html": linked_persona_html, "linked_summary_html": linked_summary_html})
-    return templates.TemplateResponse("entity_detail.html", ctx)
+    return templates.TemplateResponse(request, "entity_detail.html", ctx)
 
 @app.get("/api/search")
 def search_api(q: str=Query(...,min_length=2), db: Session=Depends(get_db)):
